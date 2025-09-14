@@ -1,0 +1,38 @@
+cat > .gitignore <<'EOF'
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Java/Gradle/Maven
+target/
+build/
+*.class
+.gradle/
+.mvn/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+*.out
+*.tmp
+
+# Docker
+*.env
+.env.*
+!.env.example
+EOF

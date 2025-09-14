@@ -1,0 +1,106 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "AI Alerts over time (by pattern_id)",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${DS_ES}"
+      },
+      "targets": [
+        {
+          "query": "type:ai_alert",
+          "bucketAggs": [
+            {
+              "type": "date_histogram",
+              "id": "2",
+              "field": "@timestamp",
+              "settings": {
+                "interval": "auto"
+              }
+            },
+            {
+              "type": "terms",
+              "id": "3",
+              "field": "pattern_id.keyword",
+              "settings": {
+                "size": 10
+              }
+            }
+          ],
+          "metrics": [
+            {
+              "type": "count",
+              "id": "1"
+            }
+          ],
+          "timeField": "@timestamp",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "title": "Latest AI Alerts",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "${DS_ES}"
+      },
+      "targets": [
+        {
+          "query": "type:ai_alert",
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "type": "raw_document",
+              "id": "1"
+            }
+          ],
+          "timeField": "@timestamp",
+          "refId": "B"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [
+    "ph-ee",
+    "ai-alerts"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "",
+  "title": "PH-EE AI Alerts",
+  "version": 1
+}
